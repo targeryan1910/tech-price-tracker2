@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>İndirimli Ürünler</title>
+</head>
+<body>
+  <h1>İndirimli Ürünler</h1>
+  <ul id="productList"></ul>
+
+  <script>
+    async function fetchPrices() {
+      const response = await fetch('https://https://railway.com/project/d4dd226b-93a8-4719-8985-872bb1e4db06/service/837554a2-33d3-417c-a9bf-482cff7dd83f/settings?environmentId=f71c31ec-8b99-4510-b427-2c6e7149de06#deploy/api/products');
+      const products = await response.json();
+      const list = document.getElementById('productList');
+      list.innerHTML = '';
+      products.forEach(p => {
+        const li = document.createElement('li');
+        li.textContent = `${p.name} → ${p.price}`;
+        list.appendChild(li);
+      });
+    }
+    fetchPrices();
+    setInterval(fetchPrices, 30000);
+  </script>
+</body>
+</html>
